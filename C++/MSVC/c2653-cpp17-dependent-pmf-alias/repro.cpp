@@ -4,9 +4,9 @@ struct member {
     using Type = T;
 };
 
-template<typename C, typename RT, typename... A>
+template<typename C>
 struct buggy_struct {
-    using _ = member<C, RT(A...)>;
+    using _ = member<C, void()>; // also fails with template R(A...) or any other function type.
     typename _::Type _::Class::* ptr; // Fails on MSVC (/std:c++17+), compiles on GCC & Clang
 };
 
