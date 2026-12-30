@@ -5,8 +5,8 @@ When compiling with `/std:c++17` or later, MSVC fails to parse the pointer-to-me
 
 Specifically, this bug is triggered when constructing some type `F` from `return_type (args...)`. An opaque type `F` works as expected. (see `buggy_struct` vs `ok_struct`)
 
-This happens on any language standard starting at C++17 inside of MSVC. Clang and GCC compile correctly.
+This happens on any language standard starting at C++17 inside of MSVC; Permissive does not affect the end-result, so this is deeper than just older non-conforming code. Clang and GCC compile correctly.
 
 ## Supplemental
 
-[Compiler Explorer (Godbolt)](https://godbolt.org/z/PaarrfTva)
+[Compiler Explorer (Godbolt)]([https://godbolt.org/z/PaarrfTva](https://godbolt.org/z/GehsGY9E8))
